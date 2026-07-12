@@ -1,0 +1,106 @@
+name: Deploy AGV
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: agv-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.7.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build application
+        run: pnpm build
+
+      - name: Run backend tests
+        run: pnpm test -- --runInBand
+
+  deploy:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out production source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure deployment SSH key
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/agv_deploy
+          chmod 600 ~/.ssh/agv_deploy
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Package source revision
+        run: |
+          git branch --force deploy-bundle "$GITHUB_SHA"
+          git bundle create /tmp/agv-deploy.bundle deploy-bundle
+
+      - name: Upload source revision
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          scp -i ~/.ssh/agv_deploy /tmp/agv-deploy.bundle \
+            "$DEPLOY_USER@$DEPLOY_HOST:/tmp/agv-deploy.bundle"
+
+      - name: Deploy main to production
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          ssh -i ~/.ssh/agv_deploy "$DEPLOY_USER@$DEPLOY_HOST" 'bash -se' <<'REMOTE'
+          set -Eeuo pipefail
+          cd /opt/agv
+          test -f .env.production
+          git fetch /tmp/agv-deploy.bundle deploy-bundle
+          git checkout -B main FETCH_HEAD
+          git reset --hard FETCH_HEAD
+          rm -f /tmp/agv-deploy.bundle
+          docker compose --env-file .env.production -f docker-compose.prod.yml config --quiet
+          docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build --remove-orphans
+
+          for attempt in $(seq 1 24); do
+            if curl --fail --silent --show-error http://127.0.0.1/api/health >/dev/null; then
+              docker compose --env-file .env.production -f docker-compose.prod.yml ps
+              exit 0
+            fi
+            sleep 5
+          done
+
+          docker compose --env-file .env.production -f docker-compose.prod.yml ps
+          docker compose --env-file .env.production -f docker-compose.prod.yml logs --tail=100 backend gateway
+          exit 1
+          REMOTE
