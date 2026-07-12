@@ -1,0 +1,109 @@
+{
+  "provider": "mimo",
+  "voices": [
+    {
+      "id": "mimo_default",
+      "name": "MiMo Default",
+      "provider": "mimo",
+      "gender": "neutral",
+      "genderLabel": "中性",
+      "language": "zh-CN",
+      "tags": []
+    },
+    {
+      "id": "冰糖",
+      "name": "冰糖",
+      "provider": "mimo",
+      "gender": "female",
+      "genderLabel": "女声",
+      "language": "zh-CN",
+      "tags": []
+    },
+    {
+      "id": "茉莉",
+      "name": "茉莉",
+      "provider": "mimo",
+      "gender": "female",
+      "genderLabel": "女声",
+      "language": "zh-CN",
+      "tags": []
+    },
+    {
+      "id": "苏打",
+      "name": "苏打",
+      "provider": "mimo",
+      "gender": "male",
+      "genderLabel": "男声",
+      "language": "zh-CN",
+      "tags": []
+    },
+    {
+      "id": "白桦",
+      "name": "白桦",
+      "provider": "mimo",
+      "gender": "male",
+      "genderLabel": "男声",
+      "language": "zh-CN",
+      "tags": []
+    },
+    {
+      "id": "Mia",
+      "name": "Mia",
+      "provider": "mimo",
+      "gender": "female",
+      "genderLabel": "女声",
+      "language": "en-US",
+      "tags": []
+    },
+    {
+      "id": "Chloe",
+      "name": "Chloe",
+      "provider": "mimo",
+      "gender": "female",
+      "genderLabel": "女声",
+      "language": "en-US",
+      "tags": []
+    },
+    {
+      "id": "Milo",
+      "name": "Milo",
+      "provider": "mimo",
+      "gender": "male",
+      "genderLabel": "男声",
+      "language": "en-US",
+      "tags": []
+    },
+    {
+      "id": "Dean",
+      "name": "Dean",
+      "provider": "mimo",
+      "gender": "male",
+      "genderLabel": "男声",
+      "language": "en-US",
+      "tags": []
+    }
+  ],
+  "categories": [
+    {
+      "id": "chinese",
+      "label": "中文音色",
+      "voices": [
+        "mimo_default",
+        "冰糖",
+        "茉莉",
+        "苏打",
+        "白桦"
+      ]
+    },
+    {
+      "id": "english",
+      "label": "英文音色",
+      "voices": [
+        "Mia",
+        "Chloe",
+        "Milo",
+        "Dean"
+      ]
+    }
+  ]
+}

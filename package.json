@@ -1,0 +1,28 @@
+{
+  "name": "agv",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.7.0",
+  "scripts": {
+    "dev": "./start-mac.sh",
+    "stop": "./stop-mac.sh",
+    "stop:all": "./stop-mac.sh --all",
+    "dev:backend": "pnpm --filter backend start:dev",
+    "dev:frontend": "pnpm --filter frontend dev",
+    "build": "pnpm --filter backend build && pnpm --filter frontend build",
+    "build:backend": "pnpm --filter backend build",
+    "build:frontend": "pnpm --filter frontend build",
+    "lint": "pnpm --filter backend lint && pnpm --filter frontend lint",
+    "lint:backend": "pnpm --filter backend lint",
+    "lint:frontend": "pnpm --filter frontend lint",
+    "test": "pnpm --filter backend test",
+    "prod:build": "docker compose --env-file .env.production -f docker-compose.prod.yml build",
+    "prod:up": "docker compose --env-file .env.production -f docker-compose.prod.yml up -d",
+    "prod:down": "docker compose --env-file .env.production -f docker-compose.prod.yml down",
+    "prod:logs": "docker compose --env-file .env.production -f docker-compose.prod.yml logs -f",
+    "sidecars:start": "docker compose -f docker-compose.sidecars.yml up -d",
+    "sidecars:stop": "docker compose -f docker-compose.sidecars.yml stop",
+    "sidecars:down": "docker compose -f docker-compose.sidecars.yml down",
+    "sidecars:logs": "docker compose -f docker-compose.sidecars.yml logs -f"
+  }
+}

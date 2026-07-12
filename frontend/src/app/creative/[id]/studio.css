@@ -1,0 +1,359 @@
+/* React Flow dark theme overrides */
+.react-flow__background {
+  background:
+    radial-gradient(circle at 44% 18%, rgba(34, 211, 238, 0.065), transparent 34%),
+    radial-gradient(circle at 74% 50%, rgba(20, 184, 166, 0.035), transparent 26%),
+    linear-gradient(180deg, #07090c 0%, #040506 100%) !important;
+}
+
+.react-flow__minimap {
+  background: rgba(3, 6, 9, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 18px 58px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.055) !important;
+  backdrop-filter: blur(22px) !important;
+}
+
+.react-flow__controls {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.react-flow__controls button {
+  background-color: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  color: rgba(255, 255, 255, 0.48) !important;
+  border-radius: 9999px !important;
+  width: 28px !important;
+  height: 28px !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+.react-flow__controls button:hover {
+  background-color: rgba(103, 232, 249, 0.09) !important;
+  border-color: rgba(103, 232, 249, 0.22) !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+.react-flow__controls button svg {
+  fill: currentColor !important;
+}
+
+@keyframes agv-edge-sheen-flow {
+  to {
+    stroke-dashoffset: -260;
+  }
+}
+
+.react-flow__edge-path {
+  stroke: rgba(126, 142, 158, 0.3) !important;
+  stroke-width: 1 !important;
+}
+
+.agv-flow-edge-base {
+  stroke: rgba(126, 142, 158, 0.3);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.agv-flow-edge-base-failed {
+  stroke: rgba(154, 105, 84, 0.46);
+}
+
+.agv-flow-edge-glow,
+.agv-flow-edge-sheen {
+  pointer-events: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  animation: agv-edge-sheen-flow 3.2s linear infinite;
+}
+
+.agv-flow-edge-glow {
+  stroke-width: 2.4;
+  stroke-dasharray: 32 228;
+  opacity: 0.34;
+  filter: blur(2px);
+}
+
+.agv-flow-edge-sheen {
+  stroke-width: 1.2;
+  stroke-dasharray: 22 238;
+  opacity: 0.82;
+}
+
+.agv-flow-edge-glow-normal {
+  stroke: rgba(103, 232, 249, 0.46);
+}
+
+.agv-flow-edge-sheen-normal {
+  stroke: rgba(125, 245, 255, 0.72);
+}
+
+.agv-flow-edge-glow-failed {
+  stroke: rgba(202, 132, 116, 0.34);
+  animation-duration: 3.8s;
+}
+
+.agv-flow-edge-sheen-failed {
+  stroke: rgba(202, 132, 116, 0.62);
+  animation-duration: 3.8s;
+}
+
+.react-flow__connection-line {
+  stroke: rgba(103, 232, 249, 0.55) !important;
+  stroke-width: 1.25 !important;
+  stroke-dasharray: none;
+  stroke-linecap: round;
+}
+
+/* ── Connection handles: semi-hidden, large hit area, magnetic, "+" affordance ── */
+.react-flow__handle {
+  /* IMPORTANT: React Flow centers handles on the node edge via a translate()
+     transform (left/right/top/bottom each differ). To animate a grow-on-hover
+     we MUST keep that translate and only append scale() — see per-direction
+     :hover rules below. Transitioning transform is safe because both the base
+     and hover transforms include the same translate. */
+  opacity: 0.45;
+  /* Keep BOTH handles above the node body. Without this the left handle (earlier
+     in the DOM) paints under the card while the right one paints over it — the
+     "one circle above, one below" inconsistency. */
+  z-index: 5;
+  transition: opacity 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease,
+    border-color 0.15s ease, transform 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Enlarge the clickable/grab area to ~30px without changing the visual size.
+   Inherits pointer-events from the handle (RF sets `all` on connectable handles). */
+.react-flow__handle::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 9999px;
+}
+
+/* Reveal handles when the node is hovered / selected / focused (discoverable but quiet) */
+.react-flow__node:hover .react-flow__handle,
+.react-flow__node.selected .react-flow__handle,
+.react-flow__node:focus-within .react-flow__handle {
+  opacity: 1;
+}
+
+/* Hover glow only. The grow + magnetic displacement (following the cursor) is
+   driven by MagneticHandle through an inline transform — so we must NOT set a
+   transform here or it would override the magnetic offset. */
+.react-flow__handle:hover {
+  background-color: #bae6fd !important;
+  box-shadow: 0 0 0 5px rgba(125, 211, 252, 0.12), 0 0 14px rgba(125, 211, 252, 0.34) !important;
+}
+
+/* The handle being dragged from stays fully visible */
+.react-flow__handle.connectingfrom {
+  opacity: 1 !important;
+}
+
+/* Valid drop target highlights green + grows ("snaps") so you know "release here" */
+.react-flow__handle.connectingto,
+.react-flow__handle.valid {
+  opacity: 1 !important;
+  background-color: #6ee7b7 !important;
+  box-shadow: 0 0 0 5px rgba(110, 231, 183, 0.16), 0 0 14px rgba(110, 231, 183, 0.42) !important;
+}
+.react-flow__handle-left.connectingto,
+.react-flow__handle-left.valid,
+.react-flow__handle-top.connectingto,
+.react-flow__handle-top.valid {
+  transform: translate(-50%, -50%) scale(1.7) !important;
+}
+.react-flow__handle-right.connectingto,
+.react-flow__handle-right.valid {
+  transform: translate(50%, -50%) scale(1.7) !important;
+}
+.react-flow__handle-bottom.connectingto,
+.react-flow__handle-bottom.valid {
+  transform: translate(-50%, 50%) scale(1.7) !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}
+
+.react-flow__panel {
+  margin: 8px !important;
+}
+
+/* Selection box */
+.react-flow__selection {
+  border: 1px solid rgba(103, 232, 249, 0.32) !important;
+  background: rgba(103, 232, 249, 0.055) !important;
+}
+
+/* Group node: strip React Flow's default light-grey group background/border so
+   only our custom frame (GroupNode.tsx) shows — matching the selection box look. */
+.react-flow__node-group {
+  background-color: transparent !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+/* Generating node glow animation */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(103, 232, 249, 0.2),
+      inset 0 0 3px rgba(103, 232, 249, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(103, 232, 249, 0.3),
+      inset 0 0 8px rgba(103, 232, 249, 0.18);
+  }
+}
+
+@keyframes shimmer-scan {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.node-generating {
+  animation: glow-pulse 1.5s ease-in-out infinite;
+}
+
+.shimmer-bar {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(103, 232, 249, 0.16) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-scan 2s linear infinite;
+}
+
+/* ── Mention editor (contentEditable prompt with inline chips) ── */
+.agv-mention-editor {
+  min-height: 40px;
+  max-height: 160px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 22px;
+}
+
+.agv-mention-editor[data-empty="true"]::before {
+  content: attr(data-placeholder);
+  color: rgba(255, 255, 255, 0.32);
+  pointer-events: none;
+}
+
+.agv-mention-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: baseline;
+  margin: 0 1px;
+  padding: 1px 6px 1px 3px;
+  border-radius: 6px;
+  background: rgba(103, 232, 249, 0.1);
+  border: 1px solid rgba(103, 232, 249, 0.22);
+  color: rgba(207, 250, 254, 0.82);
+  font-size: 12px;
+  line-height: 18px;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.agv-mention-chip--stale {
+  background: rgba(148, 163, 184, 0.15);
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.agv-mention-chip__thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.agv-mention-chip__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: rgba(245, 158, 11, 0.4);
+  flex-shrink: 0;
+}
+
+/* Scrollbar dark style */
+.studio-canvas ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.studio-canvas ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-canvas ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.studio-canvas ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.studio-obsidian-panel {
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  background: rgba(7, 10, 14, 0.84);
+  box-shadow: 0 22px 72px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(22px);
+}
+
+.studio-obsidian-node {
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  background: rgba(11, 13, 20, 0.9);
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(18px);
+}
+
+.studio-obsidian-menu {
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  background: rgba(8, 11, 16, 0.94);
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(22px);
+}
+
+.studio-glass-control {
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.studio-glass-control:hover {
+  border-color: rgba(103, 232, 249, 0.22);
+  background: rgba(103, 232, 249, 0.075);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.studio-primary-action {
+  border: 1px solid rgba(103, 232, 249, 0.2);
+  background: rgba(103, 232, 249, 0.105);
+  color: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 0 22px rgba(103, 232, 249, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.studio-primary-action:hover {
+  background: rgba(103, 232, 249, 0.16);
+  color: white;
+}

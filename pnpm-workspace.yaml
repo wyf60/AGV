@@ -1,0 +1,14 @@
+packages:
+  - backend
+  - frontend
+
+onlyBuiltDependencies:
+  - sharp
+  - unrs-resolver
+
+ignoredBuiltDependencies:
+  - '@scarf/scarf'
+allowBuilds:
+  '@scarf/scarf': false
+  sharp: true
+  unrs-resolver: true

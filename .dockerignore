@@ -1,0 +1,16 @@
+.git
+.DS_Store
+.logs
+.pids
+.pnpm-store
+node_modules
+**/node_modules
+**/.next
+**/dist
+backend/.env
+frontend/.env.local
+.env.production
+uploads
+models
+index-tts
+.iopaint-venv

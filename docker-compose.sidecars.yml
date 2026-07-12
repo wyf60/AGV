@@ -1,0 +1,81 @@
+# Unified local AI sidecars for AGV development.
+#
+# Default:
+#   docker compose -f docker-compose.sidecars.yml up -d
+#
+# Optional IndexTTS, after ./index-tts and ./.models/IndexTeam/IndexTTS-2 exist:
+#   docker compose -f docker-compose.sidecars.yml --profile indextts up -d
+services:
+  postgres:
+    image: docker.m.daocloud.io/postgres:16
+    container_name: agv-postgres-dev
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ai_drama
+    volumes:
+      - agv-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ai_drama"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  whisper:
+    build:
+      context: .
+      dockerfile: docker/whisper/Dockerfile
+    image: agv-whisper:latest
+    container_name: agv-whisper
+    ports:
+      - "8500:8500"
+    environment:
+      WHISPER_MODEL_DIR: /models/faster-whisper-large-v3
+      WHISPER_DEVICE: auto
+      WHISPER_PORT: "8500"
+      WHISPER_COMPUTE_TYPE: float16
+    volumes:
+      - ./.models/Systran/faster-whisper-large-v3:/models/faster-whisper-large-v3:ro
+    restart: unless-stopped
+
+  iopaint:
+    build:
+      context: ./docker/iopaint
+    image: aichuangzuo-iopaint:latest
+    container_name: aichuangzuo-iopaint
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./models/iopaint/torch:/root/.cache/torch
+    gpus: all
+    restart: unless-stopped
+
+  indextts:
+    profiles:
+      - indextts
+    build:
+      context: .
+      dockerfile: docker/indextts/Dockerfile
+    image: agv-indextts:latest
+    container_name: agv-indextts
+    ports:
+      - "8501:8501"
+    environment:
+      HF_ENDPOINT: https://hf-mirror.com
+      INDEXTTS_FP16: "1"
+      INDEXTTS_PORT: "8501"
+      INDEXTTS_MODEL_DIR: /models/IndexTTS-2
+      PYTHONPATH: ""
+    volumes:
+      - ./index-tts:/app
+      - ./.models/IndexTeam/IndexTTS-2:/models/IndexTTS-2:ro
+    working_dir: /app
+    command: ["python", "server.py"]
+    gpus: all
+    restart: unless-stopped
+
+volumes:
+  agv-postgres-data:

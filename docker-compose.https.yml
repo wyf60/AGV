@@ -1,0 +1,10 @@
+services:
+  gateway:
+    environment:
+      SERVER_NAME: ${SERVER_NAME:?set SERVER_NAME in the env file}
+    ports:
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./deploy/nginx/https.conf:/etc/nginx/templates/default.conf.template:ro
+      - ${TLS_CERT_PATH:?set TLS_CERT_PATH}/fullchain.pem:/etc/nginx/tls/fullchain.pem:ro
+      - ${TLS_CERT_PATH:?set TLS_CERT_PATH}/privkey.pem:/etc/nginx/tls/privkey.pem:ro

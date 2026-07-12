@@ -1,0 +1,901 @@
+{
+  "provider": "minimax",
+  "voices": [
+    {
+      "id": "male-qn-qingse",
+      "name": "青涩青年",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "male-qn-jingying",
+      "name": "精英青年",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "male-qn-badao",
+      "name": "霸道青年",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "male-qn-daxuesheng",
+      "name": "青年大学生",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "female-shaonv",
+      "name": "少女",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "female-yujie",
+      "name": "御姐",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "female-chengshu",
+      "name": "成熟女性",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "female-tianmei",
+      "name": "甜美女性",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "male-qn-qingse-jingpin",
+      "name": "青涩青年-beta",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "male-qn-jingying-jingpin",
+      "name": "精英青年-beta",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "male-qn-badao-jingpin",
+      "name": "霸道青年-beta",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "male-qn-daxuesheng-jingpin",
+      "name": "青年大学生-beta",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "female-shaonv-jingpin",
+      "name": "少女-beta",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "female-yujie-jingpin",
+      "name": "御姐-beta",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "female-chengshu-jingpin",
+      "name": "成熟女性-beta",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "female-tianmei-jingpin",
+      "name": "甜美女性-beta",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "clever_boy",
+      "name": "聪明男童",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "cute_boy",
+      "name": "可爱男童",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "lovely_girl",
+      "name": "萌萌女童",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "cartoon_pig",
+      "name": "卡通猪小琪",
+      "provider": "minimax",
+      "gender": "neutral",
+      "genderLabel": "中性",
+      "tags": []
+    },
+    {
+      "id": "bingjiao_didi",
+      "name": "病娇弟弟",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "junlang_nanyou",
+      "name": "俊朗男友",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "chunzhen_xuedi",
+      "name": "纯真学弟",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "lengdan_xiongzhang",
+      "name": "冷淡学长",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "badao_shaoye",
+      "name": "霸道少爷",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "tianxin_xiaoling",
+      "name": "甜心小玲",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "qiaopi_mengmei",
+      "name": "俏皮萌妹",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "wumei_yujie",
+      "name": "妩媚御姐",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "diadia_xuemei",
+      "name": "嗲嗲学妹",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "danya_xuejie",
+      "name": "淡雅学姐",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Reliable_Executive",
+      "name": "沉稳高管",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_News_Anchor",
+      "name": "新闻女声",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Mature_Woman",
+      "name": "傲娇御姐",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+      "name": "不羁青年",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Arrogant_Miss",
+      "name": "嚣张小姐",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Robot_Armor",
+      "name": "机械战甲",
+      "provider": "minimax",
+      "gender": "neutral",
+      "genderLabel": "中性",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Kind-hearted_Antie",
+      "name": "热心大婶",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_HK_Flight_Attendant",
+      "name": "港普空姐",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Humorous_Elder",
+      "name": "搞笑大爷",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Gentleman",
+      "name": "温润男声",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Warm_Bestie",
+      "name": "温暖闺蜜",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Male_Announcer",
+      "name": "播报男声",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Sweet_Lady",
+      "name": "甜美女声",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Southern_Young_Man",
+      "name": "南方小哥",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Wise_Women",
+      "name": "阅历姐姐",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Gentle_Youth",
+      "name": "温润青年",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Warm_Girl",
+      "name": "温暖少女",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Kind-hearted_Elder",
+      "name": "花甲奶奶",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Radio_Host",
+      "name": "电台男主播",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Lyrical_Voice",
+      "name": "抒情男声",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Straightforward_Boy",
+      "name": "率真弟弟",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Sincere_Adult",
+      "name": "真诚青年",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Gentle_Senior",
+      "name": "温柔学姐",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Stubborn_Friend",
+      "name": "嘴硬竹马",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Crisp_Girl",
+      "name": "清脆少女",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Pure-hearted_Boy",
+      "name": "清澈邻家弟弟",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Soft_Girl",
+      "name": "软软女孩",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Chinese (Mandarin)_Cute_Spirit",
+      "name": "憨憨萌兽",
+      "provider": "minimax",
+      "gender": "neutral",
+      "genderLabel": "中性",
+      "tags": []
+    },
+    {
+      "id": "Cantonese_ProfessionalHost（F)",
+      "name": "专业女主持",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Cantonese_GentleLady",
+      "name": "温柔女声",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Cantonese_ProfessionalHost（M)",
+      "name": "专业男主持",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Cantonese_PlayfulMan",
+      "name": "活泼男声",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Cantonese_CuteGirl",
+      "name": "可爱女孩",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Cantonese_KindWoman",
+      "name": "善良女声",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "English_Trustworthy_Man",
+      "name": "可信赖男士",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "English_Graceful_Lady",
+      "name": "优雅女士",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "English_Aussie_Bloke",
+      "name": "澳洲小伙",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "English_Whispering_girl",
+      "name": "耳语女孩",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "English_Diligent_Man",
+      "name": "勤奋男士",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "English_Gentle-voiced_man",
+      "name": "温柔男声",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Santa_Claus",
+      "name": "圣诞老人",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Grinch",
+      "name": "格林奇",
+      "provider": "minimax",
+      "gender": "neutral",
+      "genderLabel": "中性",
+      "tags": []
+    },
+    {
+      "id": "Rudolph",
+      "name": "鲁道夫",
+      "provider": "minimax",
+      "gender": "neutral",
+      "genderLabel": "中性",
+      "tags": []
+    },
+    {
+      "id": "Arnold",
+      "name": "阿诺德",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Charming_Santa",
+      "name": "迷人圣诞老人",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Charming_Lady",
+      "name": "迷人女士",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Sweet_Girl",
+      "name": "甜美女孩",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Cute_Elf",
+      "name": "可爱精灵",
+      "provider": "minimax",
+      "gender": "neutral",
+      "genderLabel": "中性",
+      "tags": []
+    },
+    {
+      "id": "Attractive_Girl",
+      "name": "迷人女孩",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Serene_Woman",
+      "name": "宁静女士",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Japanese_IntellectualSenior",
+      "name": "知性前辈",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Japanese_DecisivePrincess",
+      "name": "果断公主",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Japanese_LoyalKnight",
+      "name": "忠诚骑士",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Japanese_GentleButler",
+      "name": "温柔管家",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Japanese_KindLady",
+      "name": "温柔女性",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Japanese_CalmLady",
+      "name": "沉着女性",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Japanese_OptimisticYouth",
+      "name": "乐观青年",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Korean_SweetGirl",
+      "name": "甜美女孩",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Korean_CheerfulBoyfriend",
+      "name": "开朗男友",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    },
+    {
+      "id": "Korean_EnchantingSister",
+      "name": "迷人姐姐",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Korean_ShyGirl",
+      "name": "害羞女孩",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Korean_ReliableSister",
+      "name": "可靠姐姐",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Korean_CalmLady",
+      "name": "沉着女性",
+      "provider": "minimax",
+      "gender": "female",
+      "genderLabel": "女声",
+      "tags": []
+    },
+    {
+      "id": "Korean_BraveYouth",
+      "name": "勇敢青年",
+      "provider": "minimax",
+      "gender": "male",
+      "genderLabel": "男声",
+      "tags": []
+    }
+  ],
+  "categories": [
+    {
+      "id": "chinese-male",
+      "label": "中文男声",
+      "voices": [
+        "male-qn-qingse",
+        "male-qn-jingying",
+        "male-qn-badao",
+        "male-qn-daxuesheng",
+        "male-qn-qingse-jingpin",
+        "male-qn-jingying-jingpin",
+        "male-qn-badao-jingpin",
+        "male-qn-daxuesheng-jingpin",
+        "junlang_nanyou",
+        "chunzhen_xuedi",
+        "lengdan_xiongzhang",
+        "badao_shaoye",
+        "Chinese (Mandarin)_Reliable_Executive",
+        "Chinese (Mandarin)_Unrestrained_Young_Man",
+        "Chinese (Mandarin)_HK_Flight_Attendant",
+        "Chinese (Mandarin)_Humorous_Elder",
+        "Chinese (Mandarin)_Gentleman",
+        "Chinese (Mandarin)_Male_Announcer",
+        "Chinese (Mandarin)_Southern_Young_Man",
+        "Chinese (Mandarin)_Gentle_Youth",
+        "Chinese (Mandarin)_Radio_Host",
+        "Chinese (Mandarin)_Lyrical_Voice",
+        "Chinese (Mandarin)_Straightforward_Boy",
+        "Chinese (Mandarin)_Sincere_Adult",
+        "Chinese (Mandarin)_Stubborn_Friend",
+        "Chinese (Mandarin)_Pure-hearted_Boy",
+        "Cantonese_ProfessionalHost（M)",
+        "Cantonese_PlayfulMan"
+      ]
+    },
+    {
+      "id": "chinese-female",
+      "label": "中文女声",
+      "voices": [
+        "female-shaonv",
+        "female-yujie",
+        "female-chengshu",
+        "female-tianmei",
+        "female-shaonv-jingpin",
+        "female-yujie-jingpin",
+        "female-chengshu-jingpin",
+        "female-tianmei-jingpin",
+        "tianxin_xiaoling",
+        "qiaopi_mengmei",
+        "wumei_yujie",
+        "diadia_xuemei",
+        "danya_xuejie",
+        "Chinese (Mandarin)_News_Anchor",
+        "Chinese (Mandarin)_Mature_Woman",
+        "Arrogant_Miss",
+        "Chinese (Mandarin)_Kind-hearted_Antie",
+        "Chinese (Mandarin)_Warm_Bestie",
+        "Chinese (Mandarin)_Sweet_Lady",
+        "Chinese (Mandarin)_Wise_Women",
+        "Chinese (Mandarin)_Warm_Girl",
+        "Chinese (Mandarin)_Kind-hearted_Elder",
+        "Chinese (Mandarin)_Gentle_Senior",
+        "Chinese (Mandarin)_Crisp_Girl",
+        "Chinese (Mandarin)_Soft_Girl",
+        "Cantonese_ProfessionalHost（F)",
+        "Cantonese_GentleLady",
+        "Cantonese_CuteGirl",
+        "Cantonese_KindWoman"
+      ]
+    },
+    {
+      "id": "chinese-children",
+      "label": "中文儿童/卡通",
+      "voices": [
+        "clever_boy",
+        "cute_boy",
+        "lovely_girl",
+        "cartoon_pig",
+        "bingjiao_didi",
+        "Chinese (Mandarin)_Cute_Spirit"
+      ]
+    },
+    {
+      "id": "chinese-special",
+      "label": "中文特色",
+      "voices": [
+        "Robot_Armor"
+      ]
+    },
+    {
+      "id": "english",
+      "label": "英文",
+      "voices": [
+        "English_Trustworthy_Man",
+        "English_Graceful_Lady",
+        "English_Aussie_Bloke",
+        "English_Whispering_girl",
+        "English_Diligent_Man",
+        "English_Gentle-voiced_man",
+        "Charming_Lady",
+        "Sweet_Girl",
+        "Attractive_Girl",
+        "Serene_Woman"
+      ]
+    },
+    {
+      "id": "english-festive",
+      "label": "英文节日主题",
+      "voices": [
+        "Santa_Claus",
+        "Grinch",
+        "Rudolph",
+        "Arnold",
+        "Charming_Santa",
+        "Cute_Elf"
+      ]
+    },
+    {
+      "id": "japanese",
+      "label": "日文",
+      "voices": [
+        "Japanese_IntellectualSenior",
+        "Japanese_DecisivePrincess",
+        "Japanese_LoyalKnight",
+        "Japanese_GentleButler",
+        "Japanese_KindLady",
+        "Japanese_CalmLady",
+        "Japanese_OptimisticYouth"
+      ]
+    },
+    {
+      "id": "korean",
+      "label": "韩文",
+      "voices": [
+        "Korean_SweetGirl",
+        "Korean_CheerfulBoyfriend",
+        "Korean_EnchantingSister",
+        "Korean_ShyGirl",
+        "Korean_ReliableSister",
+        "Korean_CalmLady",
+        "Korean_BraveYouth"
+      ]
+    }
+  ]
+}

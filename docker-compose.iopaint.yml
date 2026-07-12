@@ -1,0 +1,18 @@
+# Local IOPaint GPU sidecar.
+#   build:  docker compose -f docker-compose.iopaint.yml build
+#   run:    docker compose -f docker-compose.iopaint.yml up -d
+#   logs:   docker compose -f docker-compose.iopaint.yml logs -f
+# Backend reaches it at http://127.0.0.1:8080 (set IOPAINT_URL in backend/.env).
+services:
+  iopaint:
+    build:
+      context: ./docker/iopaint
+    image: aichuangzuo-iopaint:latest
+    container_name: aichuangzuo-iopaint
+    ports:
+      - "8080:8080"
+    volumes:
+      # Project-local model weights -> container torch cache (portable, no GitHub).
+      - ./models/iopaint/torch:/root/.cache/torch
+    gpus: all
+    restart: unless-stopped

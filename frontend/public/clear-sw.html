@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>清理浏览器缓存</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; max-width: 720px; margin: 60px auto; padding: 0 20px; line-height: 1.7; color: #222; }
+  h1 { color: #2563eb; }
+  pre { background: #f1f5f9; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+  .ok { color: #16a34a; font-weight: 600; }
+  .err { color: #dc2626; font-weight: 600; }
+  .btn { display: inline-block; background: #2563eb; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 16px; }
+  .btn:hover { background: #1d4ed8; }
+</style>
+</head>
+<body>
+<h1>🧹 浏览器缓存清理工具</h1>
+<p>这个页面会自动注销所有 Service Worker 并清空本站缓存。完成后请访问首页。</p>
+<pre id="log">开始清理...
+</pre>
+<a href="/" class="btn">清理完成后点这里去首页</a>
+
+<script>
+const log = document.getElementById('log');
+function append(text, cls) {
+  const span = document.createElement('span');
+  if (cls) span.className = cls;
+  span.textContent = text + '\n';
+  log.appendChild(span);
+}
+
+(async () => {
+  try {
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      append(`找到 ${regs.length} 个 Service Worker`);
+      for (const reg of regs) {
+        const ok = await reg.unregister();
+        append(`  - 注销 ${reg.scope}: ${ok ? '成功' : '失败'}`, ok ? 'ok' : 'err');
+      }
+    } else {
+      append('当前浏览器不支持 Service Worker（也就不存在问题）');
+    }
+  } catch (e) {
+    append('注销 SW 出错: ' + e.message, 'err');
+  }
+
+  try {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      append(`找到 ${keys.length} 个 Cache Storage`);
+      for (const key of keys) {
+        await caches.delete(key);
+        append(`  - 已删除缓存: ${key}`, 'ok');
+      }
+    }
+  } catch (e) {
+    append('清缓存出错: ' + e.message, 'err');
+  }
+
+  try {
+    localStorage.clear();
+    sessionStorage.clear();
+    append('已清空 localStorage / sessionStorage', 'ok');
+  } catch (e) {
+    append('清 storage 出错: ' + e.message, 'err');
+  }
+
+  append('');
+  append('✓ 全部完成！现在可以点上面的按钮去首页了。', 'ok');
+})();
+</script>
+</body>
+</html>

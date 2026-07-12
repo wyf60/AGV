@@ -1,0 +1,20 @@
+{
+  "provider": "apeman",
+  "voices": [
+    { "id": "joe", "name": "Joe", "provider": "apeman", "gender": "male", "genderLabel": "男声", "age": "创新组", "tags": ["创新组"] },
+    { "id": "badou", "name": "八斗", "provider": "apeman", "gender": "male", "genderLabel": "男声", "age": "斑马", "tags": ["斑马"] },
+    { "id": "xiaoxuan", "name": "小宣", "provider": "apeman", "gender": "female", "genderLabel": "女声", "age": "斑马", "tags": ["斑马"] },
+    { "id": "zack", "name": "Zack", "provider": "apeman", "gender": "male", "genderLabel": "男声", "age": "斑马", "tags": ["斑马"] },
+    { "id": "shandian", "name": "闪电", "provider": "apeman", "gender": "male", "genderLabel": "男声", "age": "斑马", "tags": ["斑马"] },
+    { "id": "pipi_v2", "name": "皮皮-v2", "provider": "apeman", "gender": "male", "genderLabel": "男声", "age": "斑马", "tags": ["斑马"] },
+    { "id": "xiaobai", "name": "小白", "provider": "apeman", "gender": "male", "genderLabel": "男声", "age": "海豚", "tags": ["海豚"] },
+    { "id": "xiaohei", "name": "小黑", "provider": "apeman", "gender": "male", "genderLabel": "男声", "age": "海豚", "tags": ["海豚"] },
+    { "id": "xiaochen", "name": "小尘", "provider": "apeman", "gender": "male", "genderLabel": "男声", "age": "海豚", "tags": ["海豚"] },
+    { "id": "aix", "name": "AIX", "provider": "apeman", "gender": "neutral", "genderLabel": "中性", "age": "猿辅导", "tags": ["猿辅导"] },
+    { "id": "xiaoguang", "name": "小光", "provider": "apeman", "gender": "male", "genderLabel": "男声", "age": "猿辅导", "tags": ["猿辅导"] },
+    { "id": "xiaoyuan", "name": "小猿", "provider": "apeman", "gender": "male", "genderLabel": "男声", "age": "猿辅导", "tags": ["猿辅导"] },
+    { "id": "xiaoyuan-x1", "name": "小猿-x1(英文)", "provider": "apeman", "gender": "male", "genderLabel": "男声", "age": "猿辅导", "tags": ["猿辅导"] },
+    { "id": "zhouyuan", "name": "Zhouyuan", "provider": "apeman", "gender": "male", "genderLabel": "男声", "age": "猿辅导", "tags": ["猿辅导"] },
+    { "id": "xurunbo", "name": "Xurunbo", "provider": "apeman", "gender": "male", "genderLabel": "男声", "age": "猿辅导", "tags": ["猿辅导"] }
+  ]
+}

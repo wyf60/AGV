@@ -1,0 +1,74 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+.next/
+out/
+
+# Environment files
+.env
+.env.production
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+.logs/
+.pids/
+
+# Testing
+coverage/
+
+# Temp files
+tmp/
+temp/
+
+# Docker volumes (local)
+pgdata/
+miniodata/
+data/
+
+# Production secrets and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Deployment packages and backups
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.bak
+
+# AI Models (local)
+.models/
+
+# IOPaint local Python venv (LaMa erase + RealESRGAN super-res sidecar)
+.iopaint-venv/
+
+# Local model weights (large; provisioned per-machine, mounted into containers)
+models/
+
+# IndexTTS
+index-tts/
+
+# Test files
+test_audio.wav
+
+# Uploads
+uploads/
