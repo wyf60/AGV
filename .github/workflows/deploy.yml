@@ -39,7 +39,7 @@ jobs:
         run: pnpm build
 
       - name: Run backend tests
-        run: pnpm test -- --runInBand
+        run: pnpm test --runInBand
 
   deploy:
     needs: checks
