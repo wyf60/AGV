@@ -93,7 +93,7 @@ jobs:
           docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build --remove-orphans
 
           for attempt in $(seq 1 24); do
-            if curl --fail --silent --show-error http://127.0.0.1/api/health >/dev/null; then
+            if curl --fail --silent --show-error http://127.0.0.1/api/auth/config >/dev/null; then
               docker compose --env-file .env.production -f docker-compose.prod.yml ps
               exit 0
             fi
