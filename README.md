@@ -1,3 +1,19 @@
+# AGV · Auto Generate Video
+
+AGV is a self-hosted, end-to-end AI video creation platform. From a single idea or a script, it automatically generates characters, scenes, props, storyboards, voice casting, shot videos, and the final edit — a full AI pipeline from text to finished video, in any duration, genre, or aspect ratio.
+
+Built for personal/local use: local accounts, unified model-provider configuration (bring your own LLM / image / video / TTS API keys), and Docker deployment. No external API is called unless you configure one.
+
+- Frontend: Next.js 16 + TypeScript + Tailwind CSS
+- Backend: NestJS 11 + PostgreSQL + Redis/BullMQ + MinIO/S3
+- AI services: pluggable providers for script, image, video, and TTS
+
+Quick start: `pnpm install`, copy the `.env.example` files, then `pnpm dev` (frontend on http://localhost:3000, backend on http://localhost:4000).
+
+## License
+
+MIT
+
 # AGV 个人版 · Auto Generate Video
 
 一站式 AI 视频创作平台——从一句话灵感或一份剧本，到完整的角色、场景、分镜、视频，全流程 AI 自动生成。
